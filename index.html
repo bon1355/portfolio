@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Смартфоны Pixel</title>
+    <style>
+        /* Основные стили страницы (Reset) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: min-content; /* Исправление для корректного отображения на мобильных */
+            padding: 20px;
+        }
+
+        /* Контейнер для сетки карточек */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Стили самой карточки */
+        .card {
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Чтобы кнопка всегда была внизу */
+        }
+
+        /* Эффект при наведении на карточку */
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Область с изображением */
+        .image-container {
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: #f8f9fa; /* Легкий фон для области картинки */
+            border-radius: 15px;
+        }
+
+        /* Стили для картинки-заглушки */
+        .pixel-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            /* Временная замена реальных картинок цветными блоками как на макете */
+            width: 150px;
+            height: 180px;
+            border-radius: 10px;
+        }
+
+        /* Индивидуальные цвета заглушек из макета */
+        .pixel-8-pro { background-color: #a0c4ff; } /* Голубой */
+        .pixel-8     { background-color: #ffcfd2; } /* Розовый */
+        .pixel-7a    { background-color: #cfbaf0; } /* Фиолетовый */
+
+        /* Заголовок смартфона */
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        /* Свойства (Процессор, ОЗУ, Экран) */
+        .card-specs {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 15px;
+            color: #555;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .card-specs li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        /* Буллит перед свойством */
+        .card-specs li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #34a853; /* Зеленый цвет Google */
+            font-weight: bold;
+        }
+
+        /* Стили синей кнопки */
+        .card-button {
+            background-color: #4285f4; /* Синий цвет Google */
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Эффект при наведении на кнопку */
+        .card-button:hover {
+            background-color: #3367d6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="card">
+            <div class="image-container">
+                <div class="pixel-image pixel-8-pro"></div>
+            </div>
+            <h2 class="card-title">Pixel 8 Pro</h2>
+            <ul class="card-specs">
+                <li>Процессор: Google Tensor G3</li>
+                <li>ОЗУ: 12 ГБ LPDDR5X</li>
+                <li>Экран: 6.7" LTPO OLED 120 Гц</li>
+            </ul>
+            <button class="card-button">Learn More</button>
+        </div>
+
+        <div class="card">
+            <div class="image-container">
+                <div class="pixel-image pixel-8"></div>
+            </div>
+            <h2 class="card-title">Pixel 8</h2>
+            <ul class="card-specs">
+                <li>Процессор: Google Tensor G3</li>
+                <li>ОЗУ: 8 ГБ LPDDR5X</li>
+                <li>Экран: 6.2" OLED 120 Гц</li>
+            </ul>
+            <button class="card-button">Learn More</button>
+        </div>
+
+        <div class="card">
+            <div class="image-container">
+                <div class="pixel-image pixel-7a"></div>
+            </div>
+            <h2 class="card-title">Pixel 7a</h2>
+            <ul class="card-specs">
+                <li>Процессор: Google Tensor G2</li>
+                <li>ОЗУ: 8 ГБ LPDDR5</li>
+                <li>Экран: 6.1" OLED 90 Гц</li>
+            </ul>
+            <button class="card-button">Learn More</button>
+        </div>
+
+    </div>
+
+</body>
+</html>

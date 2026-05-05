@@ -3,180 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Смартфоны Pixel</title>
+    <title>Профиль специалиста</title>
     <style>
-        /* Основные стили страницы (Reset) */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root {
+            --primary-color: #2563eb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
         }
 
         body {
-            background-color: #f0f2f5;
-            color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: min-content; /* Исправление для корректного отображения на мобильных */
-            padding: 20px;
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 0;
         }
 
-        /* Контейнер для сетки карточек */
+        header {
+            background: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
         .container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            width: 100%;
+            gap: 2rem;
         }
 
-        /* Стили самой карточки */
+        h1, h2, h3 {
+            color: var(--text-dark);
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
         .card {
-            background-color: #fff;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-            padding: 30px;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+        }
+
+        footer {
             text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between; /* Чтобы кнопка всегда была внизу */
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
         }
 
-        /* Эффект при наведении на карточку */
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            section { padding: 2rem 1rem; }
         }
-
-        /* Область с изображением */
-        .image-container {
-            height: 220px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 20px;
-            background-color: #f8f9fa; /* Легкий фон для области картинки */
-            border-radius: 15px;
-        }
-
-        /* Стили для картинки-заглушки */
-        .pixel-image {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            /* Временная замена реальных картинок цветными блоками как на макете */
-            width: 150px;
-            height: 180px;
-            border-radius: 10px;
-        }
-
-        /* Индивидуальные цвета заглушек из макета */
-        .pixel-8-pro { background-color: #a0c4ff; } /* Голубой */
-        .pixel-8     { background-color: #ffcfd2; } /* Розовый */
-        .pixel-7a    { background-color: #cfbaf0; } /* Фиолетовый */
-
-        /* Заголовок смартфона */
-        .card-title {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: #1a1a1a;
-        }
-
-        /* Свойства (Процессор, ОЗУ, Экран) */
-        .card-specs {
-            list-style: none;
-            text-align: left;
-            margin-bottom: 25px;
-            font-size: 15px;
-            color: #555;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-        }
-
-        .card-specs li {
-            margin-bottom: 10px;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        /* Буллит перед свойством */
-        .card-specs li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #34a853; /* Зеленый цвет Google */
-            font-weight: bold;
-        }
-
-        /* Стили синей кнопки */
-        .card-button {
-            background-color: #4285f4; /* Синий цвет Google */
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 12px 24px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            transition: background-color 0.2s ease;
-        }
-
-        /* Эффект при наведении на кнопку */
-        .card-button:hover {
-            background-color: #3367d6;
-        }
-
     </style>
 </head>
 <body>
 
-    <div class="container">
-        
-        <div class="card">
-            <div class="image-container">
-                <div class="pixel-image pixel-8-pro"></div>
-            </div>
-            <h2 class="card-title">Pixel 8 Pro</h2>
-            <ul class="card-specs">
-                <li>Процессор: Google Tensor G3</li>
-                <li>ОЗУ: 12 ГБ LPDDR5X</li>
-                <li>Экран: 6.7" LTPO OLED 120 Гц</li>
-            </ul>
-            <button class="card-button">Learn More</button>
+    <header>
+        <div id="profile">
+            <h1>Мой Профиль</h1>
+            <p>Добро пожаловать на мою страницу. Здесь вы найдете информацию о моем опыте и подходе к работе.</p>
         </div>
+    </header>
 
+    <section id="mission">
+        <h2>Наша Миссия</h2>
         <div class="card">
-            <div class="image-container">
-                <div class="pixel-image pixel-8"></div>
-            </div>
-            <h2 class="card-title">Pixel 8</h2>
-            <ul class="card-specs">
-                <li>Процессор: Google Tensor G3</li>
-                <li>ОЗУ: 8 ГБ LPDDR5X</li>
-                <li>Экран: 6.2" OLED 120 Гц</li>
-            </ul>
-            <button class="card-button">Learn More</button>
+            <p>Создавать инновационные решения, которые меняют жизнь людей к лучшему и помогают бизнесу расти.</p>
         </div>
+    </section>
 
+    <section id="skills">
+        <h2>Навыки и Технологии</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Frontend</h3>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">Next.js</span>
+            </div>
+            <div class="card">
+                <h3>Backend</h3>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">Python</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="values" style="background: #f3f4f6;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h2>Ценности и Принципы</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Честность</h3>
+                    <p>Прозрачность в общении и честность перед клиентом — наш главный приоритет.</p>
+                </div>
+                <div class="card">
+                    <h3>Качество</h3>
+                    <p>Мы не идем на компромиссы, когда речь заходит о качестве нашего кода.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interests">
+        <h2>Интересы</h2>
+        <p>Помимо работы, я увлекаюсь архитектурой программных систем, изучением искусственного интеллекта и активным отдыхом.</p>
+    </section>
+
+    <section id="credo" style="text-align: center; font-style: italic;">
         <div class="card">
-            <div class="image-container">
-                <div class="pixel-image pixel-7a"></div>
-            </div>
-            <h2 class="card-title">Pixel 7a</h2>
-            <ul class="card-specs">
-                <li>Процессор: Google Tensor G2</li>
-                <li>ОЗУ: 8 ГБ LPDDR5</li>
-                <li>Экран: 6.1" OLED 90 Гц</li>
-            </ul>
-            <button class="card-button">Learn More</button>
+            <p>"Делать правильно, даже когда никто не смотрит."</p>
         </div>
+    </section>
 
-    </div>
+    <footer>
+        <p>&copy; 2026 Личный Портфолио. Все права защищены.</p>
+    </footer>
 
 </body>
 </html>
